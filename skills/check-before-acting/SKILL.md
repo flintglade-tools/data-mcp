@@ -5,7 +5,7 @@ description: Verify facts against official sources before acting on them. Use be
 
 # Check before acting
 
-Memory is unreliable for facts that change or that are easy to invent. Run the matching check first, then act on the answer.
+Run the matching check first, then act on the answer.
 
 | About to | Check | Stop when |
 |---|---|---|

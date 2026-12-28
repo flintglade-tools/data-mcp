@@ -2,7 +2,7 @@
 
 An MCP server that checks facts against their official source: whether a package exists, whether a paper was retracted, who runs a company, how old a domain is.
 
-An agent can cite a paper from memory without knowing what happened to it later. Asking about `10.1016/S0140-6736(97)11096-0`, a 1998 paper in The Lancet, returns:
+Asking about `10.1016/S0140-6736(97)11096-0`, a 1998 paper in The Lancet, returns:
 
 ```
 status:  retracted
@@ -12,7 +12,7 @@ notices: Correction 2004-03-06, Retraction 2010-02-06
 
 ## Connect
 
-The server is hosted. There is nothing to install and no account.
+No install or account needed.
 
 ```
 https://flintglade-data.flintglade-tools.workers.dev/mcp
@@ -55,11 +55,13 @@ To test it, ask: "Is there an npm package called `lodahs`, and is it safe?"
 | `find_contractors` | Licensed contractors, or a license check, in WA, OR and TX | State license records | $0.03 |
 | `find_ucc_filings` | Businesses that just borrowed, or whose financing is about to lapse, in CT and CO | State UCC records | $0.05 |
 | `find_building_violations` | Buildings with fresh code violations in New York, Chicago and New Orleans | City open data | $0.05 |
+| `compare_prices` | Who sells a given x402 service, the cheapest call from each seller, and the price range | Sellers' x402 price notices | $0.01 |
+| `price_history` | An x402 seller's prices now, and every change since December 28, 2026 | Sellers' x402 price notices | $0.01 |
 | `find_register_news` | New lorry operators, food businesses and charities in the UK, US alcohol permits and mines, French shops just sold, new Norwegian companies | The official register | $0.05 |
 
-Limits worth knowing:
+Limits:
 
-- `check_emails` tests the domain. It cannot tell whether a mailbox exists, and it never sends mail.
+- `check_emails` tests the domain. It cannot tell whether a mailbox exists.
 - `decode_vin` lists recalls for the model. It does not say whether one car was repaired.
 - A clean result from `check_citations` means neither Retraction Watch nor the publisher has filed a notice. Titles and authors are missing for DOIs that Crossref does not hold, such as Zenodo records.
 - Most small companies are not in the GLEIF register, so an empty result there is normal.
@@ -80,7 +82,7 @@ For thousands of rows at once, use the matching Actors on [Apify](https://apify.
 
 ## Privacy
 
-The server records which tool was called, whether it worked, how long it took, the country and the client name. It does not store your inputs or results. Daily free calls are counted against a salted hash of the IP address that changes every day.
+Recorded for each call: the tool, whether it worked, how long it took, the country and the client name. Inputs and results are not stored. Free calls are counted against a salted hash of the IP address that changes every day.
 
 ## Skill
 
@@ -88,4 +90,4 @@ The server records which tool was called, whether it worked, how long it took, t
 
 ## Help
 
-Open an issue, or write to support@flintglade.com. Made by [Flintglade](https://flintglade.com). This repository holds the documentation, registry entry and skill, under the MIT License. The hosted service's source is not included.
+Open an issue, or write to support@flintglade.com. The documentation and skill are under the MIT License. The hosted service's source is not included.
