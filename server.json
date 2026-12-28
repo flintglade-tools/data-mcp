@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.flintglade-tools/data",
+  "title": "Flintglade Data",
+  "description": "Check packages, citations, companies, domains, emails and VINs against official sources.",
+  "version": "1.0.0",
+  "websiteUrl": "https://flintglade-data.flintglade-tools.workers.dev",
+  "repository": { "url": "https://github.com/flintglade-tools/data-mcp", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://flintglade-data.flintglade-tools.workers.dev/mcp" }]
+}
