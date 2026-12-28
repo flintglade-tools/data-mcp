@@ -55,6 +55,10 @@ To test it, ask: "Is there an npm package called `lodahs`, and is it safe?"
 | `look_up_company` | A company's industry, size, founding year, city and description from its domain or name | Wikidata, its website | $0.01 |
 | `read_document` | The text of a PDF, Word, Excel or similar file as Markdown | The file | $0.005 |
 | `read_web_page` | The text of a web page as Markdown | The page | $0.002 |
+| `translate_text` | Up to 20,000 characters into another language, with Markdown and links kept | Gemma 4 | $0.003 |
+| `transcribe_audio` | What is said in a recording of up to 10 MB | Whisper large v3 turbo | $0.01 |
+| `generate_image` | A picture from a description, in five shapes | FLUX.2 klein | $0.01 |
+| `take_screenshot` | A web page as an image, first screen or whole page | The page | $0.004 |
 | `find_funded_companies` | US companies that just raised money, with executives and phone | SEC Form D | $0.05 |
 | `find_new_businesses` | Companies registered in the past days in CT, NY and CO | State registries | $0.05 |
 | `find_contractors` | Licensed contractors, or a license check, in WA, OR and TX | State license records | $0.03 |
@@ -70,6 +74,7 @@ Limits:
 - `decode_vin` lists recalls for the model. It does not say whether one car was repaired.
 - A clean result from `check_citations` means neither Retraction Watch nor the publisher has filed a notice. Titles and authors are missing for DOIs that Crossref does not hold, such as Zenodo records.
 - `read_document` cannot read scans or some fillable forms.
+- `translate_text`, `transcribe_audio`, `generate_image` and `take_screenshot` share a daily capacity. When it is used up they fail without charge until 00:00 UTC.
 - Most small companies are not in the GLEIF register, so an empty result there is normal.
 
 ## Price
@@ -90,7 +95,7 @@ For thousands of rows at once, use the matching Actors on [Apify](https://apify.
 
 ## Privacy
 
-Recorded for each call: the tool, whether it worked, how long it took, the country and the client name. Inputs and results are not stored. Free calls are counted against a salted hash of the IP address that changes every day.
+Recorded for each call: the tool, whether it worked, how long it took, the country and the client name. Inputs and results are not stored. To answer a call, its input goes to the source named in the table. Models and the screenshot browser run on Cloudflare. Free calls are counted against a salted hash of the IP address that changes every day.
 
 ## Skill
 
