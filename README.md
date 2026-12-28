@@ -50,6 +50,11 @@ To test it, ask: "Is there an npm package called `lodahs`, and is it safe?"
 | `look_up_domain` | Registrar, age, expiry, name servers, mail provider, SPF and DMARC | RDAP, DNS | $0.004 |
 | `check_emails` | Typos, dead domains, disposable and shared addresses. Up to 10 at once | DNS | $0.004 |
 | `decode_vin` | Vehicle details and US safety recalls | NHTSA | $0.005 |
+| `get_weather` | Weather now and the forecast for the days ahead, for a town or city | MET Norway, GeoNames | $0.002 |
+| `geocode_address` | Coordinates of a town, landmark or street address. Streets in the US, France, the Netherlands, Norway and Switzerland, and UK postcodes | National address registers, GeoNames, Wikidata | $0.002 |
+| `look_up_company` | A company's industry, size, founding year, city and description from its domain or name | Wikidata, its website | $0.01 |
+| `read_document` | The text of a PDF, Word, Excel or similar file as Markdown | The file | $0.005 |
+| `read_web_page` | The text of a web page as Markdown | The page | $0.002 |
 | `find_funded_companies` | US companies that just raised money, with executives and phone | SEC Form D | $0.05 |
 | `find_new_businesses` | Companies registered in the past days in CT, NY and CO | State registries | $0.05 |
 | `find_contractors` | Licensed contractors, or a license check, in WA, OR and TX | State license records | $0.03 |
@@ -64,11 +69,14 @@ Limits:
 - `check_emails` tests the domain. It cannot tell whether a mailbox exists.
 - `decode_vin` lists recalls for the model. It does not say whether one car was repaired.
 - A clean result from `check_citations` means neither Retraction Watch nor the publisher has filed a notice. Titles and authors are missing for DOIs that Crossref does not hold, such as Zenodo records.
+- `read_document` cannot read scans or some fillable forms.
 - Most small companies are not in the GLEIF register, so an empty result there is normal.
 
 ## Price
 
-The first 20 calls each day are free. After that a call costs the price above in USDC on Base, paid by the calling agent with [x402](https://www.x402.org). A call that fails is not charged.
+Twenty calls a day are free across `check_package`, `check_citations`, `check_company`, `find_company_contacts`, `look_up_domain`, `check_emails`, `decode_vin`, `compare_prices`, `price_history` and `find_register_news`. The other tools are paid from the first call.
+
+The calling agent pays the price above in USDC on Base with [x402](https://www.x402.org). To pay by card, use [Glama](https://glama.ai/router/sellers/flintglade-data), [RapidAPI](https://rapidapi.com/flintglade/api/flintglade-data) or [MCPize](https://mcpize.com/mcp/flintglade-data). A call that fails is not charged.
 
 The same tools work over plain HTTP, where every call is paid:
 
